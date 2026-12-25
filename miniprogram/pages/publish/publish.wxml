@@ -1,0 +1,48 @@
+<view class="page-container">
+  <!-- AI 一句生成 -->
+  <view class="card ai-card">
+    <view class="ai-header">
+      <text class="ai-icon">✨</text>
+      <text class="ai-title">一句话智能发布</text>
+    </view>
+    <textarea
+      class="ai-textarea"
+      placeholder="例如：帮我取一下快递，送到宿舍楼下，给5块"
+      value="{{aiText}}"
+      bindinput="onAiTextInput"
+      auto-height
+      maxlength="200"
+    />
+    <button class="btn-primary ai-gen-btn" bindtap="generateByAI" loading="{{aiLoading}}">
+      🎯 自动填充
+    </button>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="card form-card">
+    <view class="form-item">
+      <text class="label">🏷️ 标题</text>
+      <input placeholder="AI生成或手动输入" value="{{title}}" bindinput="onTitleInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">📝 描述</text>
+      <textarea placeholder="任务详细说明" value="{{description}}" bindinput="onDescInput" auto-height />
+    </view>
+    <view class="form-row">
+      <view class="form-item half">
+        <text class="label">💰 酬劳</text>
+        <input type="digit" placeholder="0" value="{{reward}}" bindinput="onRewardInput" />
+      </view>
+      <view class="form-item half">
+        <text class="label">📍 地点</text>
+        <input placeholder="菜鸟驿站" value="{{location}}" bindinput="onLocationInput" />
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="label">🔖 标签（逗号分隔）</text>
+      <input placeholder="取快递,跑腿" value="{{tags}}" bindinput="onTagsInput" />
+    </view>
+  </view>
+
+  <button class="btn-primary submit-btn" bindtap="submit">立即发布</button>
+</view>

@@ -1,0 +1,22 @@
+<view class="chat-page">
+  <scroll-view scroll-y class="chat-list" scroll-into-view="msg-{{messages.length-1}}" scroll-with-animation>
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="chat-item {{item.role}}" id="msg-{{index}}">
+        <view class="bubble">
+          <text>{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{loading}}" class="chat-item ai">
+      <view class="bubble typing-bubble">
+        <view class="typing-dot"></view>
+        <view class="typing-dot"></view>
+        <view class="typing-dot"></view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="input-bar">
+    <input class="chat-input" value="{{inputText}}" placeholder="输入你的问题..." bindinput="onInput" confirm-type="send" bindconfirm="send" />
+    <button class="btn-primary chat-send" bindtap="send" disabled="{{loading}}">发送</button>
+  </view>
+</view>

@@ -1,0 +1,47 @@
+<view class="page-container">
+  <view class="header-title">我的订单</view>
+
+  <view class="section">
+    <view class="section-header">📤 我发布的</view>
+    <block wx:for="{{published}}" wx:key="id">
+      <view class="card order-card">
+        <view class="order-top">
+          <text class="order-title">{{item.title}}</text>
+          <view class="order-status {{item.status == 0 ? 'status-wait' : item.status == 1 ? 'status-going' : item.status == 3 ? 'status-confirm' : 'status-done'}}">
+            {{item.status == 0 ? '待接单' : item.status == 1 ? '进行中' : item.status == 3 ? '待确认' : '已完成'}}
+          </view>
+        </view>
+        <text class="order-desc">{{item.description}}</text>
+        <view class="order-bottom">
+          <text class="order-price">¥{{item.reward}}</text>
+          <view class="order-actions">
+            <button wx:if="{{item.status == 3}}" class="btn-primary small" bindtap="confirmComplete" data-id="{{item.id}}">确认完成</button>
+            <button class="btn-outline small" bindtap="openMap" data-id="{{item.id}}">地图</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section">
+    <view class="section-header">📥 我接的</view>
+    <block wx:for="{{taken}}" wx:key="id">
+      <view class="card order-card">
+        <view class="order-top">
+          <text class="order-title">{{item.title}}</text>
+          <view class="order-status {{item.order_status == 0 ? 'status-going' : item.order_status == 3 ? 'status-confirm' : 'status-done'}}">
+            {{item.order_status == 0 ? '进行中' : item.order_status == 3 ? '待确认' : '已完成'}}
+          </view>
+        </view>
+        <text class="order-desc">{{item.description}}</text>
+        <view class="order-bottom">
+          <text class="order-price">¥{{item.reward}}</text>
+          <view class="order-actions">
+            <button wx:if="{{item.order_status == 0}}" class="btn-primary small" bindtap="requestComplete" data-id="{{item.id}}">申请完成</button>
+            <button class="btn-outline small" bindtap="openMap" data-id="{{item.id}}">地图</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

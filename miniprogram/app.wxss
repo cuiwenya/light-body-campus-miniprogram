@@ -1,0 +1,67 @@
+/* 全局设计变量 */
+page {
+  --primary: #3B7CFF;
+  --primary-dark: #2B5FD9;
+  --primary-light: #EAF1FF;
+  --accent: #FF6B3D;
+  --bg: #F0F2F5;
+  --card-bg: rgba(255,255,255,0.92);
+  --text-main: #1D2129;
+  --text-secondary: #4E5969;
+  --text-muted: #86909C;
+  --shadow-sm: 0 2rpx 12rpx rgba(0,0,0,0.03);
+  --shadow-md: 0 8rpx 24rpx rgba(0,0,0,0.06);
+  --radius: 28rpx;
+  --radius-sm: 16rpx;
+  background-color: var(--bg);
+  font-family: -apple-system, 'Helvetica Neue', sans-serif;
+  color: var(--text-main);
+}
+
+/* 通用按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #3B7CFF 0%, #5B9BFF 100%);
+  color: #fff;
+  border-radius: 48rpx;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 8rpx 16rpx rgba(59,124,255,0.25);
+  transition: all 0.2s;
+}
+.btn-primary:active {
+  transform: scale(0.97);
+  box-shadow: 0 4rpx 8rpx rgba(59,124,255,0.2);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1rpx solid var(--primary);
+  border-radius: 48rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* 卡片 */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20rpx);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.card:active {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-md);
+}
+
+/* 通用页面容器 */
+.page-container {
+  padding: 24rpx;
+  min-height: 100vh;
+}

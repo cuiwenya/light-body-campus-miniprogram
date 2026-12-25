@@ -1,0 +1,58 @@
+<view class="page-container">
+  <!-- 顶部问候 -->
+  <view class="hero-banner">
+    <view class="hero-text">今日校园</view>
+    <view class="hero-sub">发现身边的互助任务</view>
+  </view>
+
+  <!-- 猜你喜欢横向滑动 -->
+  <view wx:if="{{recommendTasks.length > 0}}" class="rec-section">
+    <view class="section-header">
+      <text class="section-title">🔥 猜你喜欢</text>
+      <text class="section-more">基于你的偏好</text>
+    </view>
+    <scroll-view scroll-x class="rec-scroll" enable-flex show-scrollbar="{{false}}">
+      <view class="rec-card" wx:for="{{recommendTasks}}" wx:key="id" bindtap="takeTask" data-id="{{item.id}}">
+        <view class="rec-card-header">
+          <text class="rec-icon">{{item.tags ? '🏷️' : '📌'}}</text>
+          <text class="rec-sim">{{item.similarity * 100}}%</text>
+        </view>
+        <text class="rec-title">{{item.title}}</text>
+        <view class="rec-footer">
+          <text class="rec-price">¥{{item.reward}}</text>
+          <text class="rec-loc">{{item.location}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="section-header">
+    <text class="section-title">📋 最新任务</text>
+    <text class="section-more" bindtap="loadTasks">刷新</text>
+  </view>
+
+  <block wx:for="{{tasks}}" wx:key="id">
+    <view class="card task-card">
+      <view class="task-header">
+        <view class="publisher-info">
+          <text class="publisher-avatar">👤</text>
+          <text class="publisher-name">{{item.publisher_name || '匿名'}}</text>
+        </view>
+        <text class="task-price">¥{{item.reward}}</text>
+      </view>
+      <text class="task-title">{{item.title}}</text>
+      <text class="task-desc">{{item.description}}</text>
+      <view class="task-tags">
+        <text wx:if="{{item.distance_text}}" class="tag distance">📍 {{item.distance_text}}</text>
+        <text wx:for="{{item.tags.split(',')}}" wx:key="*this" class="tag">{{item}}</text>
+        <text wx:if="{{item.match_score > 0}}" class="tag score">推荐 {{item.match_score}}</text>
+      </view>
+      <view class="task-actions">
+        <button class="btn-primary action-btn" bindtap="takeTask" data-id="{{item.id}}">接单</button>
+        <button class="btn-outline action-btn" bindtap="openMap" data-id="{{item.id}}">查看地图</button>
+      </view>
+    </view>
+  </block>
+  <view wx:if="{{tasks.length===0}}" class="empty">暂无任务，发布第一个吧 ✨</view>
+</view>

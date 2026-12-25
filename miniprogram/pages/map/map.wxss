@@ -1,0 +1,7 @@
+.map-container { position: relative; }
+.map-tip {
+  position: absolute; bottom: 60rpx; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,0.65); backdrop-filter: blur(10rpx);
+  color: #fff; padding: 14rpx 32rpx;
+  border-radius: 40rpx; font-size: 24rpx; font-weight: 500;
+}

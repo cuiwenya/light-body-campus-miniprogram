@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/publish/publish",
+    "pages/my_tasks/my_tasks",
+    "pages/map/map",
+    "pages/profile/profile",
+    "pages/ai_chat/ai_chat"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#2B7CFF",
+    "navigationBarTitleText": "校园帮帮",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#2B7CFF",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "大厅",
+        "iconPath": "images/a.png",
+        "selectedIconPath": "images/b.png"
+      },
+      {
+        "pagePath": "pages/publish/publish",
+        "text": "发布",
+        "iconPath": "images/c.png",
+        "selectedIconPath": "images/e.png"
+      },
+      {
+        "pagePath": "pages/my_tasks/my_tasks",
+        "text": "订单",
+        "iconPath": "images/f.png",
+        "selectedIconPath": "images/g.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/h.png",
+        "selectedIconPath": "images/i.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于地图追踪"
+    }
+  },
+  "requiredBackgroundModes": ["location"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

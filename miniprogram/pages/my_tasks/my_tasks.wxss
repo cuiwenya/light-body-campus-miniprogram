@@ -1,0 +1,21 @@
+.header-title { font-size: 42rpx; font-weight: 800; margin: 30rpx 0; }
+.section { margin-bottom: 40rpx; }
+.section-header { font-size: 30rpx; font-weight: 700; margin-bottom: 16rpx; }
+
+.order-card { padding: 24rpx; }
+.order-top { display: flex; justify-content: space-between; margin-bottom: 10rpx; }
+.order-title { font-size: 30rpx; font-weight: 600; flex: 1; }
+.order-status {
+  font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx;
+  font-weight: 500; margin-left: 16rpx;
+}
+.status-wait { background: #FFF1E9; color: #FF6B3D; }
+.status-going { background: #EAF1FF; color: #3B7CFF; }
+.status-confirm { background: #FFF7E6; color: #FA8C16; }
+.status-done { background: #F0FFF4; color: #52C41A; }
+
+.order-desc { font-size: 26rpx; color: var(--text-secondary); margin-bottom: 16rpx; }
+.order-bottom { display: flex; justify-content: space-between; align-items: center; }
+.order-price { font-size: 34rpx; font-weight: 800; color: var(--accent); }
+.order-actions { display: flex; gap: 16rpx; }
+.small { padding: 10rpx 28rpx; font-size: 24rpx; border-radius: 32rpx; }
